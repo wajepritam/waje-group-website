@@ -1,0 +1,427 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sadgurukrupa InfoTech — Waje Group</title>
+<meta name="description" content="Waje Group of Industries — fabrication, travel, print & marketing, and IT, run independently under one family name.">
+<meta property="og:title" content="Sadgurukrupa InfoTech — Waje Group">
+<meta property="og:description" content="Waje Group of Industries — fabrication, travel, print & marketing, and IT, run independently under one family name.">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect width=%2732%27 height=%2732%27 rx=%278%27 fill=%27%23121017%27/%3E%3Ctext x=%2716%27 y=%2722%27 font-family=%27Arial%27 font-weight=%27bold%27 font-size=%2717%27 fill=%27%23FFC857%27 text-anchor=%27middle%27%3EW%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#121017;
+  --bg-2:#1B1822;
+  --ink:#EDEAF5;
+  --ink-soft:#A9A3BB;
+  --line:rgba(237,234,245,0.10);
+  --gold:#FFC857;
+  --accent:#7C5CFC;
+  --accent-soft:rgba(124,92,252,0.16);
+}
+*{box-sizing:border-box;margin:0;padding:0;}
+html{scroll-behavior:smooth;}
+body{
+  background:var(--bg);
+  color:var(--ink);
+  font-family:'Inter',sans-serif;
+  -webkit-font-smoothing:antialiased;
+  overflow-x:hidden;
+}
+h1,h2,h3,.display{
+  font-family:'Space Grotesk',sans-serif;
+  line-height:1.02;
+  letter-spacing:-0.01em;
+}
+.mono{font-family:'IBM Plex Mono',monospace;letter-spacing:0.02em;}
+a{color:inherit;text-decoration:none;}
+.wrap{max-width:1180px;margin:0 auto;padding:0 32px;}
+
+/* ---- nav ---- */
+header{position:fixed;top:0;left:0;right:0;z-index:60;background:rgba(18,16,23,0.82);backdrop-filter:blur(10px);border-bottom:1px solid var(--line);}
+.nav{display:flex;align-items:center;justify-content:space-between;padding:18px 32px;max-width:1180px;margin:0 auto;}
+.nav-mark{display:flex;align-items:center;gap:10px;font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:18px;}
+.nav-mark .dot{width:9px;height:9px;border-radius:50%;background:var(--gold);}
+.nav-links{display:flex;gap:8px;align-items:center;}
+.nav-links a{font-family:'IBM Plex Mono',monospace;font-size:12.5px;padding:8px 14px;border-radius:100px;color:var(--ink-soft);transition:all .2s;display:flex;align-items:center;gap:7px;}
+.nav-links a:hover{color:var(--ink);background:rgba(255,255,255,0.05);}
+.nav-links a.active{color:var(--bg);background:var(--accent);}
+.nav-links a .pip{width:6px;height:6px;border-radius:50%;background:currentColor;opacity:.5;}
+.nav-links a.active .pip{background:var(--bg);opacity:1;}
+.nav-toggle{display:none;flex-direction:column;gap:5px;background:none;border:none;cursor:pointer;padding:6px;}
+.nav-toggle span{width:22px;height:2px;background:var(--ink);}
+@media(max-width:860px){
+  .nav-links{position:fixed;top:60px;left:0;right:0;background:var(--bg-2);flex-direction:column;align-items:stretch;padding:16px 24px 22px;gap:6px;border-bottom:1px solid var(--line);display:none;}
+  .nav-links.open{display:flex;}
+  .nav-links a{width:100%;padding:12px 14px;}
+  .nav-toggle{display:flex;}
+}
+
+/* ---- hero spotlight ---- */
+.hero{
+  position:relative;
+  padding:180px 0 90px;
+  overflow:hidden;
+  border-bottom:1px solid var(--line);
+  background:
+    radial-gradient(600px circle at var(--mx,50%) var(--my,20%), var(--accent-soft), transparent 60%),
+    var(--bg);
+}
+.hero-inner{position:relative;z-index:2;}
+.crumb{font-family:'IBM Plex Mono',monospace;font-size:12.5px;color:var(--ink-soft);margin-bottom:22px;display:flex;align-items:center;gap:8px;}
+.crumb a{color:var(--accent);}
+.crumb .sep{opacity:.4;}
+.hero h1{font-size:clamp(46px,8vw,92px);font-weight:700;max-width:900px;}
+.hero h1 .hl{color:var(--accent);}
+.hero p.sub{margin-top:24px;max-width:560px;font-size:18px;line-height:1.6;color:var(--ink-soft);}
+
+/* ---- reveal ---- */
+.reveal{opacity:0;transform:translateY(18px);transition:opacity .6s ease, transform .6s ease;}
+.reveal.in{opacity:1;transform:translateY(0);}
+
+/* ---- section shell ---- */
+.section{padding:96px 0;}
+.section.tight{padding:72px 0;}
+.section-head{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap;margin-bottom:48px;border-bottom:1px solid var(--line);padding-bottom:24px;}
+.section-head h2{font-size:clamp(30px,4vw,46px);font-weight:600;}
+.section-head p{font-family:'IBM Plex Mono',monospace;font-size:12.5px;color:var(--ink-soft);max-width:280px;text-align:right;}
+.eyebrow{font-family:'IBM Plex Mono',monospace;font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--accent);margin-bottom:16px;}
+
+/* ---- home tiles (interactive) ---- */
+.tiles{display:grid;grid-template-columns:repeat(2,1fr);gap:16px;}
+@media(max-width:760px){.tiles{grid-template-columns:1fr;}}
+.tile{
+  --tx:0px;--ty:0px;
+  position:relative;border-radius:20px;padding:36px 32px;
+  background:var(--bg-2);
+  border:1px solid var(--line);
+  overflow:hidden;
+  cursor:pointer;
+  transition:border-color .25s, transform .25s;
+  transform:perspective(800px) rotateX(var(--ty)) rotateY(var(--tx));
+}
+.tile::before{
+  content:"";position:absolute;inset:0;
+  background:radial-gradient(340px circle at var(--px,50%) var(--py,50%), var(--tile-accent-soft,rgba(255,255,255,0.06)), transparent 60%);
+  opacity:0;transition:opacity .3s;
+}
+.tile:hover::before{opacity:1;}
+.tile:hover{border-color:var(--tile-accent,var(--accent));}
+.tile-top{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:70px;position:relative;z-index:2;}
+.tile-icon{width:38px;height:38px;color:var(--tile-accent,var(--accent));}
+.tile-num{font-family:'IBM Plex Mono',monospace;font-size:12px;color:var(--ink-soft);}
+.tile h3{font-size:26px;font-weight:600;margin-bottom:10px;position:relative;z-index:2;}
+.tile p{color:var(--ink-soft);font-size:14.5px;line-height:1.6;max-width:340px;position:relative;z-index:2;margin-bottom:22px;}
+.tile .go{font-family:'IBM Plex Mono',monospace;font-size:12px;color:var(--tile-accent,var(--accent));display:flex;align-items:center;gap:6px;position:relative;z-index:2;}
+.tile .go svg{width:12px;height:12px;transition:transform .2s;}
+.tile:hover .go svg{transform:translateX(4px);}
+
+/* ---- stats ---- */
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);}
+@media(max-width:700px){.stats{grid-template-columns:1fr;}}
+.stat{padding:40px 32px;border-right:1px solid var(--line);}
+.stat:last-child{border-right:none;}
+@media(max-width:700px){.stat{border-right:none;border-bottom:1px solid var(--line);}}
+.stat .num{font-family:'Space Grotesk',sans-serif;font-size:56px;font-weight:700;color:var(--gold);}
+.stat .label{font-family:'IBM Plex Mono',monospace;font-size:12.5px;color:var(--ink-soft);margin-top:8px;text-transform:uppercase;letter-spacing:.05em;}
+
+/* ---- services accordion (sub pages) ---- */
+.services{border-top:1px solid var(--line);}
+.svc{border-bottom:1px solid var(--line);cursor:pointer;padding:28px 0;}
+.svc-top{display:flex;align-items:center;justify-content:space-between;gap:20px;}
+.svc-num{font-family:'IBM Plex Mono',monospace;color:var(--accent);font-size:13px;min-width:28px;}
+.svc-title{font-family:'Space Grotesk',sans-serif;font-size:24px;font-weight:600;flex:1;}
+.svc-plus{width:26px;height:26px;border-radius:50%;border:1px solid var(--line);display:flex;align-items:center;justify-content:center;position:relative;flex-shrink:0;transition:transform .3s, background .3s;}
+.svc-plus::before,.svc-plus::after{content:"";position:absolute;background:var(--ink);}
+.svc-plus::before{width:10px;height:1.4px;}
+.svc-plus::after{width:1.4px;height:10px;transition:opacity .25s;}
+.svc.open .svc-plus{transform:rotate(45deg);background:var(--accent);}
+.svc.open .svc-plus::before,.svc.open .svc-plus::after{background:var(--bg);}
+.svc.open .svc-plus::after{opacity:0;}
+.svc-body{max-height:0;overflow:hidden;transition:max-height .35s ease;}
+.svc.open .svc-body{max-height:200px;}
+.svc-body p{color:var(--ink-soft);font-size:15px;line-height:1.7;padding:16px 0 4px 44px;max-width:560px;}
+
+/* ---- contact ---- */
+.contact-card{background:var(--bg-2);border:1px solid var(--line);border-radius:20px;padding:44px;display:grid;grid-template-columns:1.2fr 1fr;gap:40px;}
+@media(max-width:760px){.contact-card{grid-template-columns:1fr;padding:32px;}}
+.contact-card h2{font-size:clamp(26px,4vw,36px);margin-bottom:14px;}
+.contact-card p{color:var(--ink-soft);font-size:15px;line-height:1.6;max-width:400px;}
+.contact-fields{font-family:'IBM Plex Mono',monospace;font-size:13.5px;color:var(--ink-soft);line-height:2.2;}
+.contact-fields b{color:var(--ink);font-weight:500;}
+.cta-btn{margin-top:24px;display:inline-flex;align-items:center;gap:8px;background:var(--accent);color:var(--bg);font-family:'IBM Plex Mono',monospace;font-size:13px;padding:13px 22px;border-radius:100px;transition:filter .2s;}
+.cta-btn:hover{filter:brightness(1.1);}
+
+/* ---- gallery ---- */
+.gallery{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;}
+@media(max-width:760px){.gallery{grid-template-columns:repeat(2,1fr);}}
+.gallery-item{
+  aspect-ratio:4/3;border-radius:14px;
+  border:1.5px dashed var(--line);
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;
+  color:var(--ink-soft);font-family:'IBM Plex Mono',monospace;font-size:11.5px;text-align:center;
+  background:var(--bg-2);
+  transition:border-color .2s, color .2s;
+}
+.gallery-item:hover{border-color:var(--accent);color:var(--accent);}
+.gallery-item svg{width:22px;height:22px;opacity:.7;}
+
+/* ---- whatsapp + form ---- */
+.wa-btn{
+  margin-top:14px;display:inline-flex;align-items:center;gap:9px;
+  background:#25D366;color:#0B1F14;font-family:'IBM Plex Mono',monospace;font-size:13px;font-weight:500;
+  padding:13px 22px;border-radius:100px;transition:filter .2s;
+}
+.wa-btn:hover{filter:brightness(1.08);}
+.wa-btn svg{width:16px;height:16px;}
+.btn-row{display:flex;flex-wrap:wrap;gap:12px;margin-top:24px;}
+
+.form-group{margin-bottom:16px;}
+.form-group label{display:block;font-family:'IBM Plex Mono',monospace;font-size:11.5px;color:var(--ink-soft);margin-bottom:7px;text-transform:uppercase;letter-spacing:.04em;}
+.form-group input,.form-group textarea{
+  width:100%;background:var(--bg);border:1px solid var(--line);border-radius:10px;
+  padding:12px 14px;color:var(--ink);font-family:'Inter',sans-serif;font-size:14.5px;
+  transition:border-color .2s;
+}
+.form-group input:focus,.form-group textarea:focus{outline:none;border-color:var(--accent);}
+.form-group textarea{resize:vertical;min-height:90px;}
+.form-note{font-family:'IBM Plex Mono',monospace;font-size:11px;color:var(--ink-soft);opacity:.7;margin-top:10px;}
+
+footer{border-top:1px solid var(--line);padding:26px 0;}
+.footer-row{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;font-family:'IBM Plex Mono',monospace;font-size:11.5px;color:var(--ink-soft);}
+.back-home{display:inline-flex;align-items:center;gap:8px;font-family:'IBM Plex Mono',monospace;font-size:12.5px;color:var(--ink-soft);}
+.back-home:hover{color:var(--accent);}
+
+/* ---- page transition ---- */
+body{opacity:0;animation:fadeIn .5s ease forwards;}
+@keyframes fadeIn{to{opacity:1;}}
+body.page-out{opacity:0 !important;transition:opacity .28s ease;animation:none;}
+
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto;}
+  *{transition:none !important;}
+  body{opacity:1;animation:none;}
+}
+</style>
+</head>
+<body>
+<header>
+  <div class="nav">
+    <a href="../index.html" class="nav-mark"><span class="dot"></span>Waje Group</a>
+    <nav class="nav-links" id="navLinks"><a href="fabricators.html" class=""><span class="pip"></span>Fabricators</a><a href="travel.html" class=""><span class="pip"></span>Travel</a><a href="print-marketing.html" class=""><span class="pip"></span>Print & Marketing</a><a href="it-services.html" class="active"><span class="pip"></span>InfoTech</a></nav>
+    <button class="nav-toggle" id="navToggle" aria-label="Toggle menu"><span></span><span></span><span></span></button>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="wrap hero-inner">
+    <div class="crumb"><a href="../index.html">Waje Group</a><span class="sep">/</span><span>Sadgurukrupa InfoTech</span></div>
+    <h1><svg class="tile-icon" style="width:44px;height:44px;color:var(--accent);" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.6">
+<rect x="16" y="16" width="16" height="16" rx="1"/><circle cx="24" cy="24" r="3"/>
+<path d="M24 6 L24 16 M24 32 L24 42 M6 24 L16 24 M32 24 L42 24" stroke-linecap="round"/>
+<circle cx="24" cy="6" r="1.8" fill="currentColor" stroke="none"/><circle cx="24" cy="42" r="1.8" fill="currentColor" stroke="none"/>
+<circle cx="6" cy="24" r="1.8" fill="currentColor" stroke="none"/><circle cx="42" cy="24" r="1.8" fill="currentColor" stroke="none"/></svg><br><span class="hl">Software and support for growing businesses.</span></h1>
+    <p class="sub">Web, software, and day-to-day IT support &mdash; built for small and growing teams. (Suggested name, rename anytime.)</p>
+  </div>
+</section>
+
+<section class="section reveal">
+  <div class="wrap">
+    <div class="section-head">
+      <h2>What we do</h2>
+      <p>Tap a line to expand.</p>
+    </div>
+    <div class="services">
+        <div class="svc">
+          <div class="svc-top">
+            <span class="svc-num mono">01</span>
+            <span class="svc-title">Web &amp; Software Development</span>
+            <span class="svc-plus"></span>
+          </div>
+          <div class="svc-body"><p>Websites, business tools, and custom software.</p></div>
+        </div>
+        <div class="svc">
+          <div class="svc-top">
+            <span class="svc-num mono">02</span>
+            <span class="svc-title">IT Support</span>
+            <span class="svc-plus"></span>
+          </div>
+          <div class="svc-body"><p>Day-to-day tech support and troubleshooting for your team.</p></div>
+        </div>
+        <div class="svc">
+          <div class="svc-top">
+            <span class="svc-num mono">03</span>
+            <span class="svc-title">Business Systems</span>
+            <span class="svc-plus"></span>
+          </div>
+          <div class="svc-body"><p>Billing, inventory, and workflow tools set up for how you work.</p></div>
+        </div>
+        <div class="svc">
+          <div class="svc-top">
+            <span class="svc-num mono">04</span>
+            <span class="svc-title">Maintenance &amp; Hosting</span>
+            <span class="svc-plus"></span>
+          </div>
+          <div class="svc-body"><p>Ongoing hosting, updates, and upkeep after launch.</p></div>
+        </div></div>
+  </div>
+</section>
+
+<section class="section reveal">
+  <div class="wrap">
+    <div class="section-head">
+      <h2>Recent work</h2>
+      <p>Swap these placeholders for real photos of the work.</p>
+    </div>
+    <div class="gallery"><div class="gallery-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="8.5" cy="10" r="1.6"/><path d="M21 16l-5.5-5.5a2 2 0 0 0-2.8 0L4 19"/></svg><span>Add photo 1</span></div><div class="gallery-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="8.5" cy="10" r="1.6"/><path d="M21 16l-5.5-5.5a2 2 0 0 0-2.8 0L4 19"/></svg><span>Add photo 2</span></div><div class="gallery-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="8.5" cy="10" r="1.6"/><path d="M21 16l-5.5-5.5a2 2 0 0 0-2.8 0L4 19"/></svg><span>Add photo 3</span></div><div class="gallery-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="8.5" cy="10" r="1.6"/><path d="M21 16l-5.5-5.5a2 2 0 0 0-2.8 0L4 19"/></svg><span>Add photo 4</span></div></div>
+  </div>
+</section>
+
+<section class="section reveal">
+  <div class="wrap">
+    <div class="contact-card">
+      <div>
+        <h2>Get in touch</h2>
+        <p>Send a message here, on WhatsApp, or head back to see the rest of the group.</p>
+        <div class="btn-row">
+          <a href="#" id="waFormLink" class="wa-btn"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.39 1.26 4.81L2 22l5.42-1.36c1.36.72 2.92 1.13 4.58 1.13h.01c5.46 0 9.9-4.45 9.9-9.91C21.91 6.45 17.5 2 12.04 2zm5.86 14.02c-.24.68-1.4 1.31-1.93 1.36-.5.05-1 .25-3.35-.7-2.83-1.14-4.65-4.02-4.8-4.2-.14-.19-1.15-1.53-1.15-2.92 0-1.39.73-2.07.98-2.35.25-.28.55-.35.74-.35h.53c.17 0 .4-.03.62.48.24.55.8 1.9.87 2.04.07.14.12.3.02.49-.1.19-.15.3-.29.46-.15.17-.31.37-.44.5-.15.15-.3.31-.13.6.17.3.76 1.27 1.64 2.05 1.13 1 2.08 1.32 2.37 1.47.29.14.46.12.63-.07.17-.19.72-.83.92-1.12.19-.29.39-.24.65-.14.27.1 1.7.8 1.99.95.29.14.48.21.55.33.07.12.07.68-.17 1.36z"/></svg> Message on WhatsApp</a>
+          <a href="../index.html" class="cta-btn">Back to Waje Group <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        </div>
+      </div>
+      <form id="contactForm" data-email="infotech@wajegroup.com" data-wa="911234567893">
+        <div class="form-group"><label>Name</label><input type="text" name="name" placeholder="Your name" required></div>
+        <div class="form-group"><label>Phone</label><input type="tel" name="phone" placeholder="Your phone number"></div>
+        <div class="form-group"><label>Message</label><textarea name="message" placeholder="Tell us what you need"></textarea></div>
+        <button type="submit" class="cta-btn" style="border:none;cursor:pointer;">Send enquiry <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+        <div class="form-note">Opens your email app pre-filled, or use WhatsApp above &mdash; no data is stored on this page.</div>
+      </form>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap footer-row">
+    <span>© 2026 Waje Group of Industries. All divisions independently owned.</span>
+    <span>Pune, Maharashtra</span>
+  </div>
+</footer>
+<script>
+// nav toggle
+const navToggle=document.getElementById('navToggle');
+const navLinks=document.getElementById('navLinks');
+if(navToggle){navToggle.addEventListener('click',()=>navLinks.classList.toggle('open'));}
+document.querySelectorAll('.nav-links a').forEach(a=>a.addEventListener('click',()=>navLinks&&navLinks.classList.remove('open')));
+
+// hero spotlight follow
+const hero=document.querySelector('.hero');
+if(hero){
+  hero.addEventListener('mousemove',e=>{
+    const r=hero.getBoundingClientRect();
+    hero.style.setProperty('--mx',((e.clientX-r.left)/r.width*100)+'%');
+    hero.style.setProperty('--my',((e.clientY-r.top)/r.height*100)+'%');
+  });
+}
+
+// tile tilt + spotlight
+document.querySelectorAll('.tile').forEach(tile=>{
+  tile.addEventListener('mousemove',e=>{
+    const r=tile.getBoundingClientRect();
+    const px=(e.clientX-r.left)/r.width;
+    const py=(e.clientY-r.top)/r.height;
+    tile.style.setProperty('--px',(px*100)+'%');
+    tile.style.setProperty('--py',(py*100)+'%');
+    tile.style.setProperty('--tx',((px-0.5)*6)+'deg');
+    tile.style.setProperty('--ty',((0.5-py)*6)+'deg');
+  });
+  tile.addEventListener('mouseleave',()=>{
+    tile.style.setProperty('--tx','0deg');
+    tile.style.setProperty('--ty','0deg');
+  });
+  tile.addEventListener('click',()=>{
+    const href=tile.getAttribute('data-href');
+    if(href) window.location.href=href;
+  });
+});
+
+// scroll reveal
+const revealEls=document.querySelectorAll('.reveal');
+const io=new IntersectionObserver((entries)=>{
+  entries.forEach(en=>{ if(en.isIntersecting){ en.target.classList.add('in'); io.unobserve(en.target); } });
+},{threshold:0.15});
+revealEls.forEach(el=>io.observe(el));
+
+// count up
+const counters=document.querySelectorAll('.stat .num[data-count]');
+const cio=new IntersectionObserver((entries)=>{
+  entries.forEach(en=>{
+    if(en.isIntersecting){
+      const el=en.target;
+      const target=parseInt(el.getAttribute('data-count'),10);
+      const suffix=el.getAttribute('data-suffix')||'';
+      let cur=0;
+      const step=Math.max(1,Math.round(target/30));
+      const t=setInterval(()=>{
+        cur+=step;
+        if(cur>=target){cur=target;clearInterval(t);}
+        el.textContent=cur+suffix;
+      },30);
+      cio.unobserve(el);
+    }
+  });
+},{threshold:0.4});
+counters.forEach(c=>cio.observe(c));
+
+// accordion
+document.querySelectorAll('.svc-top').forEach(top=>{
+  top.addEventListener('click',()=>{
+    const parent=top.parentElement;
+    const wasOpen=parent.classList.contains('open');
+    document.querySelectorAll('.svc.open').forEach(s=>s.classList.remove('open'));
+    if(!wasOpen) parent.classList.add('open');
+  });
+});
+
+// smooth page transitions on internal html links
+document.querySelectorAll('a[href$=".html"]').forEach(a=>{
+  a.addEventListener('click',(e)=>{
+    const href=a.getAttribute('href');
+    e.preventDefault();
+    document.body.classList.add('page-out');
+    setTimeout(()=>{ window.location.href=href; },260);
+  });
+});
+document.querySelectorAll('.tile[data-href]').forEach(tile=>{
+  tile.style.cursor='pointer';
+});
+
+// contact form -> builds a mailto and a WhatsApp prefill from the same fields
+const cform = document.getElementById('contactForm');
+if(cform){
+  const waLink = document.getElementById('waFormLink');
+  const emailAddr = cform.getAttribute('data-email') || 'info@wajegroup.com';
+  const waNumber = cform.getAttribute('data-wa') || '';
+  function buildMessage(){
+    const name = (cform.querySelector('[name="name"]')||{}).value || '';
+    const phone = (cform.querySelector('[name="phone"]')||{}).value || '';
+    const msg = (cform.querySelector('[name="message"]')||{}).value || '';
+    return `Name: ${name}\nPhone: ${phone}\nMessage: ${msg}`;
+  }
+  cform.addEventListener('submit', (e)=>{
+    e.preventDefault();
+    const body = buildMessage();
+    const subject = encodeURIComponent('Enquiry via Waje Group website');
+    window.location.href = `mailto:${emailAddr}?subject=${subject}&body=${encodeURIComponent(body)}`;
+  });
+  if(waLink){
+    waLink.addEventListener('click',(e)=>{
+      e.preventDefault();
+      const text = encodeURIComponent(buildMessage());
+      window.open(`https://wa.me/${waNumber}?text=${text}`,'_blank');
+    });
+  }
+}
+</script>
+</body>
+</html>
