@@ -83,6 +83,53 @@ header{position:fixed;top:14px;left:0;right:0;z-index:60;background:transparent;
 .hero h1 .hl{color:var(--accent);font-style:italic;}
 .hero p.sub{margin-top:26px;max-width:620px;font-size:19px;line-height:1.7;color:var(--ink-soft);}
 
+/* ---- division-specific hero animations ---- */
+.hero-anim{position:absolute;right:7vw;bottom:42px;width:min(380px,34vw);height:210px;z-index:1;pointer-events:none;color:var(--accent);}
+.hero-anim .label{position:absolute;right:0;top:0;font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-soft);background:rgba(255,248,234,.7);border:1px solid var(--line);border-radius:999px;padding:7px 10px;}
+.anim-travel .road{position:absolute;left:0;right:0;bottom:34px;height:3px;background:linear-gradient(90deg,transparent,var(--accent),transparent);opacity:.55;}
+.anim-travel .road::after{content:"";position:absolute;inset:-13px 0 auto;height:2px;background:repeating-linear-gradient(90deg,rgba(36,27,19,.18) 0 28px,transparent 28px 52px);animation:roadFlow 1.2s linear infinite;}
+.anim-travel .car{position:absolute;left:18px;bottom:39px;width:178px;height:62px;border-radius:34px 46px 20px 20px;background:linear-gradient(180deg,#fff 0%,#f8fbff 48%,var(--accent) 49%,var(--accent) 100%);box-shadow:0 18px 34px rgba(37,99,235,.22);animation:driveInnova 4.2s ease-in-out infinite;}
+.anim-travel .car::before{content:"";position:absolute;left:38px;top:-26px;width:86px;height:44px;border-radius:52px 56px 0 0;background:linear-gradient(135deg,rgba(255,255,255,.92),rgba(37,99,235,.16));border:3px solid #fff;}
+.anim-travel .car::after{content:"";position:absolute;right:16px;top:18px;width:28px;height:10px;border-radius:999px;background:rgba(255,255,255,.85);box-shadow:-76px 0 0 rgba(255,255,255,.65);}
+.anim-travel .wheel{position:absolute;bottom:-13px;width:32px;height:32px;border-radius:50%;background:#241b13;border:7px solid #fff;animation:wheelSpin .8s linear infinite;}
+.anim-travel .wheel.front{right:22px}.anim-travel .wheel.back{left:26px}
+.anim-travel .cloud{position:absolute;border-radius:999px;background:rgba(255,255,255,.65);filter:blur(.2px);animation:floatCloud 6s ease-in-out infinite;}
+.anim-travel .cloud.one{width:88px;height:28px;top:58px;left:16px}.anim-travel .cloud.two{width:64px;height:22px;top:88px;right:48px;animation-delay:-2s}
+@keyframes driveInnova{0%,100%{transform:translateX(0) translateY(0)}50%{transform:translateX(92px) translateY(-3px)}}
+@keyframes roadFlow{to{background-position:-52px 0}}
+@keyframes wheelSpin{to{transform:rotate(360deg)}}
+@keyframes floatCloud{50%{transform:translateX(18px)}}
+
+.anim-fab .beam{position:absolute;left:24px;right:44px;top:52px;height:16px;border-radius:999px;background:repeating-linear-gradient(90deg,var(--accent) 0 20px,#f59e0b 20px 38px);box-shadow:0 16px 28px rgba(194,65,12,.18);animation:beamLift 3.8s ease-in-out infinite;}
+.anim-fab .hook{position:absolute;right:92px;top:68px;width:2px;height:76px;background:rgba(36,27,19,.32);animation:hookSwing 3.8s ease-in-out infinite;transform-origin:top;}
+.anim-fab .hook::after{content:"";position:absolute;left:-10px;bottom:-18px;width:21px;height:21px;border:4px solid var(--accent);border-top:0;border-radius:0 0 18px 18px;}
+.anim-fab .spark{position:absolute;width:7px;height:7px;border-radius:50%;background:#facc15;box-shadow:0 0 18px #facc15;animation:sparkFly 1.4s ease-out infinite;}
+.anim-fab .spark.s1{left:82px;bottom:64px}.anim-fab .spark.s2{left:122px;bottom:86px;animation-delay:.35s}.anim-fab .spark.s3{left:176px;bottom:58px;animation-delay:.7s}.anim-fab .spark.s4{left:220px;bottom:92px;animation-delay:1s}
+@keyframes beamLift{50%{transform:translateY(20px)}}
+@keyframes hookSwing{50%{transform:rotate(8deg)}}
+@keyframes sparkFly{0%{opacity:0;transform:translate(0,0) scale(.5)}20%{opacity:1}100%{opacity:0;transform:translate(36px,-38px) scale(0)}}
+
+.anim-print .press{position:absolute;left:40px;right:40px;bottom:42px;height:78px;border-radius:22px;background:linear-gradient(180deg,#fff,var(--accent-soft));border:1px solid var(--line);box-shadow:0 18px 34px rgba(190,18,60,.17);}
+.anim-print .roller{position:absolute;left:74px;right:74px;bottom:112px;height:24px;border-radius:999px;background:var(--accent);animation:rollerPulse 2s ease-in-out infinite;}
+.anim-print .sheet{position:absolute;left:90px;bottom:63px;width:122px;height:72px;border-radius:10px;background:#fff;border:1px solid rgba(36,27,19,.12);box-shadow:0 12px 28px rgba(91,62,31,.13);animation:paperSlide 2.8s ease-in-out infinite;}
+.anim-print .sheet::before{content:"";position:absolute;left:16px;right:16px;top:18px;height:5px;background:var(--accent);border-radius:999px;box-shadow:0 16px 0 rgba(36,27,19,.12),0 32px 0 rgba(36,27,19,.10);}
+.anim-print .dot{position:absolute;width:14px;height:14px;border-radius:50%;background:var(--accent);opacity:.45;animation:inkDrop 2.2s ease-in-out infinite;}
+.anim-print .dot.d1{right:70px;top:54px}.anim-print .dot.d2{right:118px;top:36px;animation-delay:.4s}.anim-print .dot.d3{right:148px;top:76px;animation-delay:.8s}
+@keyframes paperSlide{0%,100%{transform:translateX(-28px)}50%{transform:translateX(54px)}}
+@keyframes rollerPulse{50%{transform:scaleX(.9);filter:brightness(1.08)}}
+@keyframes inkDrop{50%{transform:translateY(18px) scale(.72);opacity:.85}}
+
+.anim-it .screen{position:absolute;left:68px;right:68px;bottom:46px;height:112px;border-radius:22px;background:linear-gradient(135deg,#fff,rgba(15,118,110,.12));border:1px solid var(--line);box-shadow:0 20px 42px rgba(15,118,110,.16);}
+.anim-it .screen::before{content:"</>";position:absolute;left:26px;top:28px;font-family:'IBM Plex Mono',monospace;font-weight:700;font-size:34px;color:var(--accent);}
+.anim-it .node{position:absolute;width:16px;height:16px;border-radius:50%;background:var(--accent);box-shadow:0 0 0 10px var(--accent-soft);animation:nodeOrbit 4s ease-in-out infinite;}
+.anim-it .node.n1{left:44px;top:54px}.anim-it .node.n2{right:48px;top:66px;animation-delay:-1.4s}.anim-it .node.n3{left:150px;top:24px;animation-delay:-2.4s}
+.anim-it .line{position:absolute;height:2px;background:linear-gradient(90deg,transparent,var(--accent),transparent);opacity:.5;animation:dataLine 2s linear infinite;}
+.anim-it .line.l1{left:44px;right:52px;top:62px}.anim-it .line.l2{left:88px;right:88px;top:136px;animation-delay:.7s}.anim-it .line.l3{left:112px;right:28px;top:94px;animation-delay:1.2s}
+@keyframes nodeOrbit{50%{transform:translate(18px,16px) scale(1.1)}}
+@keyframes dataLine{to{background-position:220px 0}}
+@media(max-width:860px){.hero-anim{position:relative;right:auto;bottom:auto;width:100%;max-width:360px;margin:34px 0 -30px;height:178px}.hero::before{opacity:.55}}
+@media(prefers-reduced-motion:reduce){.hero-anim *{animation:none!important}}
+
 .reveal{opacity:0;transform:translateY(24px);transition:opacity .7s ease,transform .7s ease;}
 .reveal.in{opacity:1;transform:translateY(0);}
 .section{padding:104px 0;}
@@ -200,6 +247,7 @@ body.page-out{opacity:0!important;transition:opacity .28s ease;animation:none;}
 <path d="M30 10 L26 6" stroke-linecap="round"/><path d="M33 8 L29 4" stroke-linecap="round"/></svg><br><span class="hl">Steel shaped to spec, built to last.</span></h1>
     <p class="sub">Structural steel and custom metalwork for industrial and commercial sites &mdash; fabricated to drawings and finished on location.</p>
   </div>
+  <div class="hero-anim anim-fab" aria-hidden="true"><span class="label">Fabrication in motion</span><span class="beam"></span><span class="hook"></span><span class="spark s1"></span><span class="spark s2"></span><span class="spark s3"></span><span class="spark s4"></span></div>
 </section>
 
 <section class="section reveal">
@@ -285,7 +333,7 @@ body.page-out{opacity:0!important;transition:opacity .28s ease;animation:none;}
 </div>
 <footer>
   <div class="wrap footer-row">
-    <span>© 2026 Waje Group of Industries. All divisions independently owned.</span>
+    <span>© 2026 Waje Group of Industries. All businesses independently owned.</span>
     <span>Pune, Maharashtra</span>
   </div>
 </footer>
